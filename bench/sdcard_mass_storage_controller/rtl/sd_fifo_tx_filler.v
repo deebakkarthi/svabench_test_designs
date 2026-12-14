@@ -95,7 +95,7 @@ always @(posedge clk or posedge rst )begin
 		end
 	 
 	  if (delay)begin
-	     offset<=offset+`MEM_OFFSET;	
+	     offset<=offset+9'd`MEM_OFFSET;	
 	     ackd<=~ackd;
 	     delay<=~ delay;
 	     wr_tx <=0; 

@@ -35,6 +35,6 @@ module func6(clk, reset, in, out);
           begin
             reg2 <= reg1; reg1 <= in;
           end
-    assign out = {reg2,reg1}==2'b01 ? 1 : 0;
+    assign out = {reg2,reg1}==2'b01 ? 1'b1 : 1'b0;
 endmodule
 

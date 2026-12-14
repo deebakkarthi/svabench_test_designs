@@ -111,7 +111,7 @@ begin
 						F<=0;
 					//  ======> 3rd reg level------------------------------------
 					count_in2<=count_in1;
-					address_GF_dec<= (F)? 8'h00:(&out_GF_mult_0)?8'h01:out_GF_mult_0+1;  
+					address_GF_dec<= (F)? 8'h00:(&out_GF_mult_0)?8'h01:out_GF_mult_0+8'd1;  
 					//  ======> 4th reg level in the Rom latency---------------------
 					count_in3<=count_in2;
 				//////////////////////////////////////////////////////////////////
@@ -151,7 +151,7 @@ begin
 				//// entered the output syndromes is available
 								end
 							else
-								cnt203_0 <=cnt203_0-1;
+								cnt203_0 <=cnt203_0-8'd1;
 						end
 					///////////////////////////////////////////////////////////////////////
 					1:
@@ -165,7 +165,7 @@ begin
 									////frame is entered the output syndromes is available
 								end
 							else
-								cnt203_1<=cnt203_1-1;
+								cnt203_1<=cnt203_1-8'd1;
 						end
 					///////////////////////////////////////////////////////////////
 					2:
@@ -179,7 +179,7 @@ begin
 									//of the next frame is entered the output syndromes is available
 								end
 							else
-								cnt203_2<=cnt203_2-1;
+								cnt203_2<=cnt203_2-8'd1;
 						end
 					///////////////////////////////////////////////////////////////////////
 					3:
@@ -193,7 +193,7 @@ begin
 									///of the next frame is entered the output syndromes is available
 								end
 							else
-								cnt203_3<=cnt203_3-1;
+								cnt203_3<=cnt203_3-8'd1;
 						end
 					//////////////////////////////////////////////////////////////////////
 					4:
@@ -207,7 +207,7 @@ begin
 									////the next frame is entered the output syndromes is available
 								end
 							else
-								cnt203_4<=cnt203_4-1;
+								cnt203_4<=cnt203_4-8'd1;
 						end	
 					////////////////////////////////////////////////////////////////
 					5:
@@ -221,7 +221,7 @@ begin
 									////of the next frame is entered the output syndromes is available
 								end
 							else
-								cnt203_5<=cnt203_5-1;
+								cnt203_5<=cnt203_5-8'd1;
 						end
 					//////////////////////////////////////////////////////////////
 					6:
@@ -235,7 +235,7 @@ begin
 									///the next frame is entered the output syndromes is available
 								end
 							else
-								cnt203_6 <=cnt203_6-1;
+								cnt203_6 <=cnt203_6-8'd1;
 						end
 					///////////////////////////////////////////////////
 					default:
@@ -249,7 +249,7 @@ begin
 									///the next frame is entered the output syndromes is available
 								end
 							else
-								cnt203_7 <=cnt203_7-1;
+								cnt203_7 <=cnt203_7-8'd1;
 						end		
 					//////////////////////////////////////
 					endcase	

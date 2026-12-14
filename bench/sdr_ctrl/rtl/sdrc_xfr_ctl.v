@@ -236,7 +236,7 @@ output [SDR_BW-1:0] 	sdr_den_n;
 		    (sel_b2x) ? b2x_sdr_cmd : i_xfr_cmd;
 
    assign xfr_addr = (sel_mgmt) ? mgmt_addr : 
-		     (sel_b2x) ? b2x_addr : xfr_caddr+1;
+		     (sel_b2x) ? b2x_addr : xfr_caddr+1'b1;
 
    assign mgmt_ack = sel_mgmt;
 
@@ -248,7 +248,7 @@ output [SDR_BW-1:0] 	sdr_den_n;
 
    //assign next_xfr_len = (l_xfr_end && !ld_xfr) ? l_len : xfr_len - 1;
    assign next_xfr_len = (ld_xfr) ? b2x_len : 
-	                 (l_xfr_end) ? l_len:  l_len - 1;
+	                 (l_xfr_end) ? l_len:  l_len - 1'b1;
 
    assign d_rd_next = (cas_latency == 3'b001) ? l_rd_next[2] :
 		      (cas_latency == 3'b010) ? l_rd_next[3] :
@@ -297,7 +297,7 @@ output [SDR_BW-1:0] 	sdr_den_n;
    assign xfr_wrap = (ld_xfr) ? b2x_wrap : l_wrap;
    
 //   assign burst_bdry = ~|xfr_caddr[2:0];
-   wire [1:0] xfr_caddr_lsb = (xfr_caddr[1:0]+1);
+   wire [1:0] xfr_caddr_lsb = (xfr_caddr[1:0]+1'b1);
    assign burst_bdry = ~|(xfr_caddr_lsb[1:0]);
   
    always @ (posedge clk) begin
@@ -319,7 +319,7 @@ output [SDR_BW-1:0] 	sdr_den_n;
 
       else begin
 	 xfr_caddr <= (ld_xfr) ? b2x_addr :
-		      (rd_next | wr_next) ? xfr_caddr + 1 : xfr_caddr; 
+		      (rd_next | wr_next) ? xfr_caddr + 1'b1 : xfr_caddr; 
 	 l_start <= (dt_next) ? 1'b0 : 
 		   (ld_xfr) ? b2x_start : l_start;
 	 l_last <= (ld_xfr) ? b2x_last : l_last;
@@ -613,13 +613,13 @@ output [SDR_BW-1:0] 	sdr_den_n;
       else begin
 	 mgmt_st <= next_mgmt_st;
 	 tmr0 <= (ld_tmr0) ? tmr0_d :
-		  (~tmr0_tc) ? tmr0 - 1 : tmr0;
+		  (~tmr0_tc) ? tmr0 - 1'b1 : tmr0;
 	 cntr1 <= (ld_cntr1) ? cntr1_d :
-		  (dec_cntr1) ? cntr1 - 1 : cntr1;
+		  (dec_cntr1) ? cntr1 - 1'b1 : cntr1;
 	 sdr_init_done <= (set_sdr_init_done | sdr_init_done) & sdram_enable;
-	 rfsh_timer <= (rfsh_timer_tc) ? 0 : rfsh_timer + 1;
-	 rfsh_row_cnt <= (~set_sdr_init_done) ? 0 :
-			 (rfsh_timer_tc) ? rfsh_row_cnt + 1 : rfsh_row_cnt;
+	 rfsh_timer <= (rfsh_timer_tc) ? {`SDR_RFSH_TIMER_W{1'b0}} : rfsh_timer + 1'b1;
+	 rfsh_row_cnt <= (~set_sdr_init_done) ? {`SDR_RFSH_ROW_CNT_W{1'b0}} :
+			 (rfsh_timer_tc) ? rfsh_row_cnt + 1'b1 : rfsh_row_cnt;
       end // else: !if(~reset_n)
 
    assign tmr0_tc = ~|tmr0;

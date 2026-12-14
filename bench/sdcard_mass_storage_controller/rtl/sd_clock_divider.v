@@ -31,7 +31,7 @@ begin
     ClockDiv  <= 0;
     SD_CLK_O <=  ~SD_CLK_O;
  end else begin
-    ClockDiv  <= ClockDiv + 1;
+    ClockDiv  <= ClockDiv + 8'd1;
     SD_CLK_O <=  SD_CLK_O;
 end
  

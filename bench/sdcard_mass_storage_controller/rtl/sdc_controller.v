@@ -182,6 +182,11 @@ wire [31:0] m_wb_dat_o_rx;
 wire [3:0] m_wb_sel_o_tx;
 wire [31:0] m_wb_adr_o_tx;
 wire [31:0] m_wb_adr_o_rx;
+wire [2:0] m_wb_cti_o_tx;
+wire [2:0] m_wb_cti_o_rx;
+wire [1:0] m_wb_bte_o_tx;
+wire [1:0] m_wb_bte_o_rx;
+wire [1:0] m_wb_bte;
 
 //SD clock 
 wire sd_clk_i; //Sd_clk provided to the system
@@ -436,13 +441,13 @@ sd_controller_wb sd_controller_wb0
 
 
 //MUX For WB master acces granted to RX or TX FIFO filler
-assign m_wb_cyc_o = start_tx_fifo ? m_wb_cyc_o_tx :start_rx_fifo ?m_wb_cyc_o_rx: 0;
-assign m_wb_stb_o = start_tx_fifo ? m_wb_stb_o_tx :start_rx_fifo ?m_wb_stb_o_rx: 0;
+assign m_wb_cyc_o = start_tx_fifo ? m_wb_cyc_o_tx :start_rx_fifo ?m_wb_cyc_o_rx: 1'b0;
+assign m_wb_stb_o = start_tx_fifo ? m_wb_stb_o_tx :start_rx_fifo ?m_wb_stb_o_rx: 1'b0;
 
-assign m_wb_cti_o = start_tx_fifo ? m_wb_cti_o_tx :start_rx_fifo ?m_wb_cti_o_rx: 0;
-assign m_wb_bte = start_tx_fifo ? m_wb_bte_o_tx :start_rx_fifo ?m_wb_bte_o_rx: 0;
+assign m_wb_cti_o = start_tx_fifo ? m_wb_cti_o_tx :start_rx_fifo ?m_wb_cti_o_rx: 3'b000;
+assign m_wb_bte = start_tx_fifo ? m_wb_bte_o_tx :start_rx_fifo ?m_wb_bte_o_rx: 2'b00;
 //assign m_wb_dat_o = m_wb_dat_o_rx;
-assign m_wb_we_o = start_tx_fifo ? m_wb_we_o_tx :start_rx_fifo ?m_wb_we_o_rx: 0;
+assign m_wb_we_o = start_tx_fifo ? m_wb_we_o_tx :start_rx_fifo ?m_wb_we_o_rx: 1'b0;
 assign m_wb_adr_o = start_tx_fifo ? m_wb_adr_o_tx :start_rx_fifo ?m_wb_adr_o_rx: 0;
 
 `ifdef SDC_IRQ_ENABLE

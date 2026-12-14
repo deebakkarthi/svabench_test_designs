@@ -26,7 +26,7 @@
   // polynomial: (0 1 2 4 5 7 8 10 11 12 16 22 23 26 32)
   // data width: 8
   // convention: the first serial data bit is D[7]
-  function [31:0] nextCRC32_D8;
+  function automatic [31:0] nextCRC32_D8;
 
     input [7:0] Data;
     input [31:0] CRC;

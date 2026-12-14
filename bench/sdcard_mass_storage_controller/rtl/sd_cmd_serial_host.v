@@ -318,7 +318,7 @@ begin : FSM_OUT
  else begin
   case(state)
 	INIT : begin
-		Cmd_Cnt=Cmd_Cnt+1;
+		Cmd_Cnt=Cmd_Cnt+8'd1;
 		cmd_oe_o=1; 		
 		cmd_out_o = 1;  
 	end
@@ -372,7 +372,7 @@ begin : FSM_OUT
 			  else begin        
 				  cmd_out_o =1'b1;
 			  end		
-			  Cmd_Cnt = Cmd_Cnt+1 ;
+			  Cmd_Cnt = Cmd_Cnt+8'd1 ;
 		end		
 	  else begin //Pre load CRC
 		    Crc_Buffering=1;
@@ -417,7 +417,7 @@ begin : FSM_OUT
 	  	   else begin        
 		  	    cmd_out_o =1'b1;
 		    end		
-			  Cmd_Cnt = Cmd_Cnt+1;	
+			  Cmd_Cnt = Cmd_Cnt+8'd1;	
 		end		
 		else begin //Pre load CRC
 		   Crc_Buffering=1;
@@ -438,7 +438,7 @@ begin : FSM_OUT
 		  Cmd_Cnt = 1; 
 		  cmd_oe_o=0; 	
 		  if (Delay_Cnt<3'b111)
-		    Delay_Cnt =Delay_Cnt+1;  
+		    Delay_Cnt =Delay_Cnt+3'd1;  
 		  Crc_Buffering=0;
     end
 	
@@ -456,7 +456,7 @@ begin : FSM_OUT
 		  CRC_RST =1;
 		  Cmd_Cnt = 0; 
 		  cmd_oe_o=0;
-	    Delay_Cnt =Delay_Cnt+1;  
+	    Delay_Cnt =Delay_Cnt+3'd1;  
 	    Crc_Buffering=0;     
     end	
     
@@ -485,26 +485,26 @@ begin : FSM_OUT
           
           if (word_select == 2'b00) begin
             if(Cmd_Cnt<40) begin
-		          word_select_counter<= word_select_counter+1;
+		          word_select_counter<= word_select_counter+5'd1;
 		          Out_Buff[31-word_select_counter] = cmd_dat_i;
 		         end 
 		      end    
           else if (word_select == 2'b01) begin
             if ( (Cmd_Cnt>=40) && (Cmd_Cnt<72) )begin
-		          word_select_counter<= word_select_counter+1;
+		          word_select_counter<= word_select_counter+5'd1;
 		          Out_Buff[31-word_select_counter] = cmd_dat_i;
 		         end 
 		      
 		      end 
           else if  (word_select == 2'b10) begin
            if ( (Cmd_Cnt>=72) && (Cmd_Cnt<104) )begin
-		          word_select_counter<= word_select_counter+1;
+		          word_select_counter<= word_select_counter+5'd1;
 		          Out_Buff[31-word_select_counter] = cmd_dat_i;
 		         end 
 		      end	     
           else if  (word_select == 2'b11) begin
            if ( (Cmd_Cnt>=104) && (Cmd_Cnt<128) )begin
-		          word_select_counter<= word_select_counter+1;
+		          word_select_counter<= word_select_counter+5'd1;
 		          Out_Buff[31-word_select_counter] = cmd_dat_i;
 		         end 
 		      end	  
@@ -533,7 +533,7 @@ begin : FSM_OUT
 		    	  st_dat_t<=2'b01;
 		    	 
       end        
-       Cmd_Cnt = Cmd_Cnt+1;
+       Cmd_Cnt = Cmd_Cnt+8'd1;
    end
     
    DLY_READ:  begin
@@ -554,7 +554,7 @@ begin : FSM_OUT
 		  cmd_oe_o=0; 
       
       CMD_OUT[39:0]=Out_Buff;
-		  Delay_Cnt =Delay_Cnt+1;       
+		  Delay_Cnt =Delay_Cnt+3'd1;       
     end	
     
 	ACK_WO:  begin    

@@ -88,8 +88,8 @@ assign L8=L[9];
 //// to handle mutipilcation / division output (address to decimal memory)
 assign add_dec1  =(IS_255_1)?  8'h00 :
 				 (&add_1[7:0] && !add_1[8])?     8'h01 : 
-				 (div1)? add_1[7:0] - (add_1[8]) +1 :
-				 add_1[7:0] +add_1[8] +1 ;
+				 (div1)? add_1[7:0] - (add_1[8]) +8'd1 :
+				 add_1[7:0] +add_1[8] +8'd1 ;
 
 always@(posedge reset or posedge clk)
 begin
@@ -156,7 +156,7 @@ begin
 			end
 			//////////////////////////////////////////////////////////
 			Step2:begin
-				K<= K+1;
+				K<= K+5'd1;
 				Step<=Step3;
 			end
 			/////////////////////////////////////////////////////////
@@ -181,7 +181,7 @@ begin
 									Step <= Step4;
 							end
 						else
-							cnt<=cnt+1;
+							cnt<=cnt+4'd1;
 						///////////////////////////////////////////	
 						if (cnt == 0)
 							begin
@@ -189,21 +189,21 @@ begin
 							end
 						else if (cnt < 5)
 							begin
-								add_pow1<= L[cnt+1];
+								add_pow1<= L[cnt+4'd1];
 								add_pow2<= S[K+e_cnt-cnt];
 								
 								div1<=0;
 								add_1<= pow1 + pow2;
-								IS_255_1<=(&pow1 || &pow2)? 1:0;
+								IS_255_1<=(&pow1 || &pow2)? 1'b1:1'b0;
 							end
 						else  /// from 5 to  N+4
 							begin
-								add_pow1<= L[cnt+1];
+								add_pow1<= L[cnt+4'd1];
 								add_pow2<= S[K+e_cnt-cnt];
 								
 								div1<=0;
 								add_1<= pow1 + pow2;
-								IS_255_1<=(&pow1 || &pow2)? 1:0;
+								IS_255_1<=(&pow1 || &pow2)? 1'b1:1'b0;
 								
 								D <= D ^ dec1;
 							end
@@ -218,18 +218,18 @@ begin
 						Step <= Step5;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				///////////////////////////////////////////	
 				add_pow1<= T[cnt+2];
 				add_pow2 <= D;
 
 				div1<=0;
 				add_1<= pow1 + pow2;
-				IS_255_1<=(&pow1 || &pow2)? 1:0;
+				IS_255_1<=(&pow1 || &pow2)? 1'b1:1'b0;
 			
 				if (cnt>3) 
 					begin
-						Lt[cnt-2] <= L[cnt-2] ^ dec1;
+						Lt[cnt-4'd2] <= L[cnt-4'd2] ^ dec1;
 					end
 			end
 			/////////////////////////////////////////////////////////////
@@ -250,7 +250,7 @@ begin
 								cnt<=0;
 								Step <= Step6;
 								
-								N <= K - N;
+								N <= K[3:0] - N;
 								
 								L[1]<=Lt[1]; L[2]<=Lt[2]; L[3]<=Lt[3];
 								L[4]<=Lt[4]; L[5]<=Lt[5];
@@ -258,18 +258,18 @@ begin
 								L[8]<=Lt[8]; L[9]<=Lt[9];
 							end
 						else
-							cnt<=cnt+1;
+							cnt<=cnt+4'd1;
 						///////////////////////////////////////////	
-						add_pow1<= L[cnt+1];
+						add_pow1<= L[cnt+4'd1];
 						add_pow2 <= D;
 
 						div1<=1;
 						add_1<= pow1 - pow2;
-						IS_255_1<=(&pow1 || &pow2)? 1:0;
+						IS_255_1<=(&pow1 || &pow2)? 1'b1:1'b0;
 					
 						if (cnt>3)  
 							begin
-								T[cnt-3] <= dec1;
+								T[cnt-4'd3] <= dec1;
 							end
 						//////////////////////////////////////////////
 					end
@@ -316,7 +316,7 @@ begin
 				end
 			else
 				begin
-					const_timing <=const_timing -1;
+					const_timing <=const_timing -9'd1;
 				end
 			//////////////////////////////////////////
 			

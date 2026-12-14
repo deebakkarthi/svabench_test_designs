@@ -208,7 +208,7 @@ write_buf_1<=0;
       transm_complete <=0;  
       busy_n<=0;
       crc_ok<=0;
-      transf_cnt<=transf_cnt+1; 
+      transf_cnt<=transf_cnt+11'd1; 
        rd<=0; 
        
       
@@ -220,7 +220,7 @@ write_buf_1<=0;
        else
         write_buf_1 <=data_in;    
         
-       in_buff_ptr<=in_buff_ptr+1;
+       in_buff_ptr<=in_buff_ptr+1'b1;
      end
      
       if (!out_buff_ptr)
@@ -277,7 +277,7 @@ write_buf_1<=0;
            6:begin 
               last_din <=sd_data_out[27:24];
               crc_in <=sd_data_out[27:24];
-              out_buff_ptr<=out_buff_ptr+1;
+              out_buff_ptr<=out_buff_ptr+1'b1;
            end
            7:begin 
               last_din <=sd_data_out[31:28];
@@ -312,7 +312,7 @@ write_buf_1<=0;
            6:begin 
               last_din <=sd_data_out[7:4];
               crc_in <=sd_data_out[7:4];
-              out_buff_ptr<=out_buff_ptr+1;
+              out_buff_ptr<=out_buff_ptr+1'b1;
            end
            7:begin 
               last_din <=sd_data_out[3:0];
@@ -322,7 +322,7 @@ write_buf_1<=0;
           
            
          endcase 
-          data_send_index<=data_send_index+1;
+          data_send_index<=data_send_index+3'd1;
                    
           DAT_dat_o<= last_din; 
           
@@ -335,7 +335,7 @@ write_buf_1<=0;
        else if (transf_cnt>`BIT_BLOCK-`CRC_OFF & crc_c!=0) begin
         rd<=0;
          crc_en<=0;
-         crc_c<=crc_c-1;      
+         crc_c<=crc_c-5'd1;      
          DAT_oe_o<=1; 
          DAT_dat_o[0]<=crc_out[0][crc_c-1];
          DAT_dat_o[1]<=crc_out[1][crc_c-1];
@@ -355,7 +355,7 @@ write_buf_1<=0;
    WRITE_CRC : begin
       rd<=0;
       DAT_oe_o<=0; 
-      crc_status<=crc_status-1;
+      crc_status<=crc_status-3'd1;
       if  (( crc_status<=4) && ( crc_status>=2) )
       crc_s[crc_status-2] <=DAT_dat_i[0];    
    end
@@ -389,16 +389,16 @@ write_buf_1<=0;
        data_out<=DAT_dat_i;
        crc_in<=DAT_dat_i;
        crc_ok<=1;
-       transf_cnt<=transf_cnt+1; 
+       transf_cnt<=transf_cnt+11'd1; 
               
      end  
      else if  ( transf_cnt <= (`BIT_BLOCK_REC +`BIT_CRC_CYCLE)) begin
-       transf_cnt<=transf_cnt+1; 
+       transf_cnt<=transf_cnt+11'd1; 
        crc_en<=0;  
        last_din <=DAT_dat_i; 
        
        if (transf_cnt> `BIT_BLOCK_REC) begin       
-        crc_c<=crc_c-1;
+        crc_c<=crc_c-5'd1;
           we<=0;
         `ifdef SD_BUS_WIDTH_1
          if  (crc_out[0][crc_status] == last_din[0])

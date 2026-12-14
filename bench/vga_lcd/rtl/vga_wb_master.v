@@ -386,7 +386,7 @@ module vga_wb_master (clk_i, rst_i, nrst_i,
 	  if (!cur_acc)
 	    cursor_adr <= #1 9'h0;
 	  else if (cur_ack)
-	    cursor_adr <= #1 next_cursor_adr;
+	    cursor_adr <= #1 next_cursor_adr[8:0];
 
 	// generate cursor buffers write enable signals
 	assign cursor1_we = cur_ack & !cur_acc_sel;

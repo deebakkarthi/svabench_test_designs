@@ -132,15 +132,17 @@ input                scan_enable;   // Scan enable (active during scan shifting)
 // RAM Interface
 //------------------
 
+localparam  [15:0] DMEM_OFFSET   = (`DMEM_BASE>>1);
+
 // Execution unit access
 wire               eu_dmem_cen   = ~(eu_mb_en & (eu_mab>=(`DMEM_BASE>>1)) &
                                                 (eu_mab<((`DMEM_BASE+`DMEM_SIZE)>>1)));
-wire        [15:0] eu_dmem_addr  = {1'b0, eu_mab}-(`DMEM_BASE>>1);
+wire        [15:0] eu_dmem_addr  = {1'b0, eu_mab}-DMEM_OFFSET;
 
 // Debug interface access
 wire               dbg_dmem_cen  = ~(dbg_mem_en & (dbg_mem_addr[15:1]>=(`DMEM_BASE>>1)) &
                                                   (dbg_mem_addr[15:1]<((`DMEM_BASE+`DMEM_SIZE)>>1)));
-wire        [15:0] dbg_dmem_addr = {1'b0, dbg_mem_addr[15:1]}-(`DMEM_BASE>>1);
+wire        [15:0] dbg_dmem_addr = {1'b0, dbg_mem_addr[15:1]}-DMEM_OFFSET;
 
    
 // RAM Interface
@@ -152,7 +154,7 @@ wire        [15:0] dmem_din      = ~dbg_dmem_cen ? dbg_mem_dout : eu_mdb_out;
 
 // ROM Interface
 //------------------
-parameter          PMEM_OFFSET   = (16'hFFFF-`PMEM_SIZE+1);
+parameter   [15:0] PMEM_OFFSET   = (16'hFFFF-`PMEM_SIZE+1);
 
 // Execution unit access (only read access are accepted)
 wire               eu_pmem_cen   = ~(eu_mb_en & ~|eu_mb_wr & (eu_mab>=(PMEM_OFFSET>>1)));

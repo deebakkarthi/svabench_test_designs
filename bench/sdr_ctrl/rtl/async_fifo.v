@@ -217,7 +217,7 @@ module async_fifo (wr_clk,
 
 	
 /************************ functions ******************************/
-function [AW:0] bin2grey;
+function automatic [AW:0] bin2grey;
 input [AW:0] bin;
 reg [8:0] bin_8;
 reg [8:0] grey_8;
@@ -228,11 +228,11 @@ begin
 	grey_8[5:4] = do_grey(bin_8[6:4]);
 	grey_8[7:6] = do_grey(bin_8[8:6]);
 	grey_8[8] = bin_8[8];
-	bin2grey = grey_8;
+	bin2grey = grey_8[AW:0];
 end
 endfunction
 
-function [AW:0] grey2bin;
+function automatic [AW:0] grey2bin;
 input [AW:0] grey;
 reg [8:0] grey_8;
 reg [8:0] bin_8;
@@ -243,7 +243,7 @@ begin
 	bin_8[5:4] = do_bin({bin_8[6], grey_8[5:4]});
 	bin_8[3:2] = do_bin({bin_8[4], grey_8[3:2]});
 	bin_8[1:0] = do_bin({bin_8[2], grey_8[1:0]});
-	grey2bin = bin_8;
+	grey2bin = bin_8[AW:0];
 end
 endfunction
 

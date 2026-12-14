@@ -114,7 +114,7 @@ reg [3:0]  cnt2;
 reg [8:0] add_1;
 reg F1;  // is 255 flag
 
-assign add_dec1  =(F1)?  8'h00 :(&add_1[7:0])?     8'h01 : add_1[7:0]+add_1[8]+1;
+assign add_dec1  =(F1)?  8'h00 :(&add_1[7:0])?     8'h01 : add_1[7:0]+add_1[8]+8'd1;
 
 integer k;
 
@@ -181,7 +181,7 @@ begin
 						cnt<=0;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				///////////////////////////////////////
 				case(cnt)
 				
@@ -287,10 +287,10 @@ begin
 						cnt2<=2;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				
 				add_1<= Sp[1]+Lp[1];
-				F1<= (&Sp[1] || &Lp[1])? 1:0;
+				F1<= (&Sp[1] || &Lp[1])? 1'b1:1'b0;
 				
 				if(cnt == 2)
 					O[2] <= O[2] ^ dec1;
@@ -304,7 +304,7 @@ begin
 						O[3]<=O[3]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -316,13 +316,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			/////////////////////////////////////////////////
 			state12:begin     /// O4 calculation
@@ -332,7 +332,7 @@ begin
 						O[4]<=O[4]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -344,13 +344,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			///////////////////////////////////////////////////
 			state13:begin     /// O5 calculation
@@ -360,7 +360,7 @@ begin
 						O[5]<=O[5]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -372,13 +372,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			////////////////////////////////////////////////////
 			state14:begin     /// O6 calculation
@@ -388,7 +388,7 @@ begin
 						O[6]<=O[6]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -400,13 +400,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			///////////////////////////////////////////////////
 			state15:begin     /// O7 calculation
@@ -416,7 +416,7 @@ begin
 						O[7]<=O[7]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -428,13 +428,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			////////////////////////////////////////////////
 			state16:begin     /// O8 calculation
@@ -444,7 +444,7 @@ begin
 						O[8]<=O[8]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -456,13 +456,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			//////////////////////////////////////////////
 			state17:begin     /// O9 calculation
@@ -472,7 +472,7 @@ begin
 						O[9]<=O[9]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -484,13 +484,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			//////////////////////////////////////////////////
 			state18:begin     /// O10 calculation
@@ -500,7 +500,7 @@ begin
 						O[10]<=O[10]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -512,13 +512,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			///////////////////////////////////////////////////
 			state19:begin     /// O11 calculation
@@ -528,7 +528,7 @@ begin
 						O[11]<=O[11]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -540,13 +540,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			/////////////////////////////////////////////////
 			state20:begin     /// O12 calculation
@@ -556,7 +556,7 @@ begin
 						O[12]<=O[12]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -568,13 +568,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			/////////////////////////////////////////
 			state21:begin     /// O13 calculation
@@ -584,7 +584,7 @@ begin
 						O[13]<=O[13]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -596,13 +596,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			////////////////////////////////////////////////
 			state22:begin     /// O14 calculation
@@ -612,7 +612,7 @@ begin
 						O[14]<=O[14]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -624,13 +624,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			/////////////////////////////////////////////
 			state23:begin     /// O15 calculation
@@ -640,7 +640,7 @@ begin
 						O[15]<=O[15]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -652,13 +652,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			//////////////////////////////////////////////
 			state24:begin     /// O16 calculation
@@ -668,7 +668,7 @@ begin
 						O[16]<=O[16]^dec1;
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				/////////////////////////////////////////
 				if (cnt == 2)
 					begin
@@ -680,13 +680,13 @@ begin
 							end
 						else
 							begin
-								cnt2<=cnt2-1;
-								cnt1<=cnt1+1;
+								cnt2<=cnt2-4'd1;
+								cnt1<=cnt1+4'd1;
 							end
 					end
 				////////////////////////////////////////
 				add_1 <= Lp[cnt1] + Sp[cnt2];
-				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1:0;
+				F1<= (&Lp[cnt1]  ||  &Sp[cnt2])? 1'b1:1'b0;
 			end
 			////////////////////////////////////////////////
 			state25:begin     //// getting power values of O2 : O16
@@ -697,7 +697,7 @@ begin
 						poly_ready<=1;	
 					end
 				else
-					cnt<=cnt+1;
+					cnt<=cnt+4'd1;
 				///////////////////////////////////////
 				case(cnt)
 				

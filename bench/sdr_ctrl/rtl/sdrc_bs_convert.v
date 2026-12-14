@@ -132,8 +132,8 @@ assign  app_last_rd = x2a_rdlast;
 always @(*) begin
         if(sdr_width == 2'b00) // 32 Bit SDR Mode
           begin
-            a2x_wrdt             = app_wr_data;
-            a2x_wren_n           = app_wr_en_n;
+            a2x_wrdt             = app_wr_data[SDR_DW-1:0];
+            a2x_wren_n           = app_wr_en_n[SDR_BW-1:0];
             app_wr_next          = x2a_wrnext;
             app_rd_data          = x2a_rddt;
             app_rd_valid         = x2a_rdok;
@@ -180,7 +180,7 @@ always @(*) begin
                 a2x_wrdt        = app_wr_data[7:0];
             end
             
-            app_rd_data         = {x2a_rddt,saved_rd_data[23:0]};
+            app_rd_data         = {x2a_rddt[7:0],saved_rd_data[23:0]};
           end
      end
 

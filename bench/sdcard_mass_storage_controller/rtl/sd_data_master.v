@@ -278,7 +278,7 @@ begin
      	if (ack_i_s_rx) begin        
 	        if( bd_cnt == 2'b0) begin
 	           sys_adr  <= dat_in_rx;
-	           bd_cnt <= bd_cnt+1;   
+	           bd_cnt <= bd_cnt+1'b1;   
 	     	end           
 	        else if ( bd_cnt == 2'b1) begin  
 	           cmd_arg  <= dat_in_rx;
@@ -304,7 +304,7 @@ begin
 	           cmd_arg [31:16] <= dat_in_rx;
 	           re_s_rx <= 0;
 	         end
-	         bd_cnt <= bd_cnt+1;       
+	         bd_cnt <= bd_cnt+1'b1;       
 	   	end
        `endif
      //Add Later Save last block addres for comparison with current (For multiple block cmd)
@@ -330,7 +330,7 @@ begin
         
 	        if( bd_cnt == 2'b0) begin
 	           sys_adr  <= dat_in_tx;
-	           bd_cnt <= bd_cnt+1;   
+	           bd_cnt <= bd_cnt+1'b1;   
 	     	end           
 	        else if ( bd_cnt == 2'b1) begin  
 	           cmd_arg  <= dat_in_tx;
@@ -345,18 +345,18 @@ begin
         
         if( bd_cnt == 0) begin
            sys_adr [15:0] <= dat_in_tx; 
-           bd_cnt <= bd_cnt+1;   end
+           bd_cnt <= bd_cnt+1'b1;   end
         else if ( bd_cnt == 1)  begin
            sys_adr [31:16] <= dat_in_tx;
-           bd_cnt <= bd_cnt+1;    end
+           bd_cnt <= bd_cnt+1'b1;    end
         else if ( bd_cnt == 2) begin
           cmd_arg [15:0] <= dat_in_tx;
           re_s_tx <= 0;
-          bd_cnt <= bd_cnt+1;    end
+          bd_cnt <= bd_cnt+1'b1;    end
         else if ( bd_cnt == 3) begin
            cmd_arg [31:16] <= dat_in_tx;
            re_s_tx <= 0;
-           bd_cnt <= bd_cnt+1;
+           bd_cnt <= bd_cnt+1'b1;
 		   start_tx_fifo<=1;  
          end
        end
@@ -487,7 +487,7 @@ begin
      
   end
    STOP_SEND: begin
-      resend_try_cnt=resend_try_cnt+1;
+      resend_try_cnt=resend_try_cnt+3'd1;
       if (resend_try_cnt==`RESEND_MAX_CNT)
           Dat_Int_Status[1]<=1;
       if (!cmd_busy) 

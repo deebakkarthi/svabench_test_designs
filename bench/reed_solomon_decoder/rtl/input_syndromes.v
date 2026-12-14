@@ -125,7 +125,7 @@ begin
 							W_Add <=203;
 						end
 					else
-						W_Add<=W_Add-1;
+						W_Add<=W_Add-8'd1;
 				end
 		end
 end		
@@ -260,22 +260,22 @@ begin
 						end
 					else
 						begin 
-							x_power_0<= x_power_0 - 1;
-							x1<=x_power_1 - 2;
-							x2<=x_power_2 - 3;
-							x3<=x_power_3 - 4;
-							x4<=x_power_4 - 5;
-							x5<=x_power_5 - 6;
-							x6<=x_power_6 - 7;
-							x7<=x_power_7 - 8;
-							x8<=x_power_8 - 9;
-							x9<=x_power_9 - 10;
-							x10<=x_power_10 - 11;
-							x11<=x_power_11 - 12;
-							x12<=x_power_12 - 13;
-							x13<=x_power_13 - 14;
-							x14<=x_power_14 - 15;
-							x15<=x_power_15 - 16;
+							x_power_0<= x_power_0 - 8'd1;
+							x1<=x_power_1 - 9'd2;
+							x2<=x_power_2 - 9'd3;
+							x3<=x_power_3 - 9'd4;
+							x4<=x_power_4 - 9'd5;
+							x5<=x_power_5 - 9'd6;
+							x6<=x_power_6 - 9'd7;
+							x7<=x_power_7 - 9'd8;
+							x8<=x_power_8 - 9'd9;
+							x9<=x_power_9 - 9'd10;
+							x10<=x_power_10 - 9'd11;
+							x11<=x_power_11 - 9'd12;
+							x12<=x_power_12 - 9'd13;
+							x13<=x_power_13 - 9'd14;
+							x14<=x_power_14 - 9'd15;
+							x15<=x_power_15 - 9'd16;
 						end
 					
 				end
@@ -386,7 +386,7 @@ begin
 					CE_GF_mult_add<=0;
 				end 
 			else		
-				count_in <= count_in+1;
+				count_in <= count_in+3'd1;
 				
 			case(count_in)
 			0:
@@ -465,7 +465,7 @@ begin
 					cnt8 <= 3'd7;
 				end
 			else
-				cnt8<=cnt8+1;
+				cnt8<=cnt8+3'd1;
 				
 				
 			case (cnt8)

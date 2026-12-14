@@ -61,7 +61,7 @@ begin
 		end
 	else
 		begin
-			cnt8<=cnt8+1;
+			cnt8<=cnt8+3'd1;
 			CEO <= CE;
 			
 			if(&cnt8)
@@ -96,7 +96,7 @@ begin
 									out_done<=1;
 								end
 							else	
-								RdAdd<=RdAdd+1;
+								RdAdd<=RdAdd+8'd1;
 								
 								Out_byte<=In_byte;
 								Valid_out<=1;

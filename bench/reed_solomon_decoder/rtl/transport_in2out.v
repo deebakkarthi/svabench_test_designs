@@ -65,7 +65,7 @@ begin
 				
 				if(cnt)
 					begin
-						WrAdd<=WrAdd+1;
+						WrAdd<=WrAdd+8'd1;
 						if(WrAdd == 186)
 							begin
 								state<=0;
@@ -74,7 +74,7 @@ begin
 					end
 				else
 					begin
-						RdAdd<=RdAdd-1;
+						RdAdd<=RdAdd-8'd1;
 					end
 			end
 			///////////////////////////////////////

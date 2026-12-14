@@ -79,10 +79,10 @@ begin
 					if (cnt3 ==2)
 						begin
 							cnt3<=0;
-							V<=V+1;
+							V<=V+8'd1;
 						end
 					else	
-						cnt3<=cnt3+1;
+						cnt3<=cnt3+2'd1;
 				end
 			else
 				begin
@@ -141,7 +141,7 @@ begin
 			////// state one////////////////////////////////////////////////	
 			if(one)
 				begin
-					cnt9<=cnt9-1;
+					cnt9<=cnt9-4'd1;
 					/////////////////////////////////
 					case(cnt9)
 					7: begin add_GF_ascending<=L2; end
@@ -241,9 +241,9 @@ begin
 					 FFF0<=FF0; FFF1<=FF1; FFF2<=FF2;
 					//////////////////////////////////////////////////////////
 					///////////////////////////Delay level  six/////////////
-					 add_GF_dec0 <= (FFF0)?  8'h00 : (&add_GF_dec0_reg0)? 8'h01:add_GF_dec0_reg0+1;
-					 add_GF_dec1 <= (FFF1)?  8'h00 : (&add_GF_dec1_reg0)? 8'h01:add_GF_dec1_reg0+1;
-					 add_GF_dec2 <= (FFF2)?  8'h00 : (&add_GF_dec2_reg0)? 8'h01:add_GF_dec2_reg0+1;
+					 add_GF_dec0 <= (FFF0)?  8'h00 : (&add_GF_dec0_reg0)? 8'h01:add_GF_dec0_reg0+8'd1;
+					 add_GF_dec1 <= (FFF1)?  8'h00 : (&add_GF_dec1_reg0)? 8'h01:add_GF_dec1_reg0+8'd1;
+					 add_GF_dec2 <= (FFF2)?  8'h00 : (&add_GF_dec2_reg0)? 8'h01:add_GF_dec2_reg0+8'd1;
 					 ////////////////////////////////////////////////////////
 					///////////////////////////Delay level  seven///////////
 					X0<=L0;
@@ -268,7 +268,7 @@ begin
 					///////////////////////////Delay level  eleven//////
 					if (X3==0  && chk_flag && cnt3==0)
 						begin
-							root_cnt<=root_cnt+1;
+							root_cnt<=root_cnt+4'd1;
 							yes<=1;
 						end
 					/////////////////////////////////////////////////////
@@ -311,7 +311,7 @@ begin
 									chk_flag<=1;
 								end
 							else
-								chk_cnt<=chk_cnt+1;
+								chk_cnt<=chk_cnt+2'd1;
 						end
 				end
 			///////////////////////////////////////////////

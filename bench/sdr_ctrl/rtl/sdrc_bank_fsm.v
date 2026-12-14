@@ -185,10 +185,10 @@ parameter  SDR_BW   = 2;   // SDR Byte Width
  wire  xfr_ok_t       = (`TARGET_DESIGN == `FPGA) ? xfr_ok_r : xfr_ok;
  wire  x2b_rdok_t     = (`TARGET_DESIGN == `FPGA) ? x2b_rdok_r : x2b_rdok;
  wire [1:0] b2x_cmd   = (`TARGET_DESIGN == `FPGA) ? b2x_cmd_r : b2x_cmd_t;
- wire  timer0_tc      = (`TARGET_DESIGN == `FPGA) ? timer0_tc_r : timer0_tc_t;
- assign  tras_ok      = (`TARGET_DESIGN == `FPGA) ? tras_ok_r : tras_ok_internal;
- wire  x2b_pre_ok_t   = (`TARGET_DESIGN == `FPGA) ? x2b_pre_ok_r : x2b_pre_ok;
- wire  x2b_act_ok_t   = (`TARGET_DESIGN == `FPGA) ? x2b_act_ok_r : x2b_act_ok;
+ wire  timer0_tc      = (`TARGET_DESIGN == `FPGA) ? timer0_tc_r[0] : timer0_tc_t;
+ assign  tras_ok      = (`TARGET_DESIGN == `FPGA) ? tras_ok_r[0] : tras_ok_internal;
+ wire  x2b_pre_ok_t   = (`TARGET_DESIGN == `FPGA) ? x2b_pre_ok_r[0] : x2b_pre_ok;
+ wire  x2b_act_ok_t   = (`TARGET_DESIGN == `FPGA) ? x2b_act_ok_r[0] : x2b_act_ok;
 
    /*** Timing Break Logic Added for FPGA - End****/
 

@@ -188,11 +188,11 @@ always @(*) begin
    end else if(sdr_width == 2'b01) begin // 16 Bit SDR Mode
       // Changed the address and length to match the 16 bit SDR Mode
       req_addr_int     = {req_addr,1'b0};
-      req_len_int      = {req_len,1'b0};
+      req_len_int      = {req_len[APP_RW-2:0],1'b0};
    end else  begin // 8 Bit SDR Mode
       // Changed the address and length to match the 16 bit SDR Mode
-      req_addr_int    = {req_addr,2'b0};
-      req_len_int     = {req_len,2'b0};
+      req_addr_int    = {req_addr[APP_AW-2:0],2'b0};
+      req_len_int     = {req_len[APP_RW-3:0],2'b0};
    end
 end
 
@@ -223,7 +223,7 @@ end
      //	if the current burst cross the page boundary. 
    assign page_ovflw = ({1'b0, req_len_int} > max_r2b_len) ? ~r2b_wrap : 1'b0;
 
-   assign r2b_len = r2b_start ? ((page_ovflw_r) ? max_r2b_len_r : lcl_req_len) :
+   assign r2b_len = r2b_start ? ((page_ovflw_r) ? max_r2b_len_r[`REQ_BW-1:0] : lcl_req_len) :
                       lcl_req_len;
 
    assign next_req_len = lcl_req_len - r2b_len;
@@ -239,9 +239,9 @@ end
 //
    always @ (posedge clk) begin
 
-      page_ovflw_r   <= (req_ack) ? page_ovflw: 'h0;
+      page_ovflw_r   <= (req_ack) ? page_ovflw: 1'b0;
 
-      max_r2b_len_r  <= (req_ack) ? max_r2b_len: 'h0;
+      max_r2b_len_r  <= (req_ack) ? max_r2b_len: 13'h0;
       r2b_start      <= (req_ack) ? 1'b1 :
 		        (b2r_ack) ? 1'b0 : r2b_start;
 
@@ -251,10 +251,10 @@ end
 
       lcl_wrap       <= (req_ack) ? req_wrap : lcl_wrap;
 	     
-      lcl_req_len    <= (req_ack) ? req_len_int  :
+      lcl_req_len    <= (req_ack) ? req_len_int[`REQ_BW-1:0]  :
 		        (req_ld) ? next_req_len : lcl_req_len;
 
-      curr_sdr_addr  <= (req_ack) ? req_addr_int :
+      curr_sdr_addr  <= (req_ack) ? req_addr_int[APP_AW-1:0] :
 		        (req_ld) ? next_sdr_addr : curr_sdr_addr;
 
    end // always @ (posedge clk)
@@ -312,7 +312,7 @@ end
 // Register row/column/bank to improve fpga timing issue
 wire [APP_AW-1:0] 	map_address ;
 
-assign      map_address  = (req_ack) ? req_addr_int :
+assign      map_address  = (req_ack) ? req_addr_int[APP_AW-1:0] :
 		           (req_ld)  ? next_sdr_addr : curr_sdr_addr;
 
 always @ (posedge clk) begin

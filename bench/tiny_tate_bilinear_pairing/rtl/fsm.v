@@ -71,7 +71,7 @@ module FSM(clk, reset, rom_addr, rom_q, ram_a_addr, ram_b_addr, ram_b_w, pe, don
              else if(rom_addr == LOOP2_END && loop2[0])
                 rom_addr <= LOOP2_START;
              else
-                rom_addr <= rom_addr + 1; 
+                rom_addr <= rom_addr + 9'd1; 
 	      end
 	
 	always @ (posedge clk)
@@ -90,7 +90,7 @@ module FSM(clk, reset, rom_addr, rom_q, ram_a_addr, ram_b_addr, ram_b_w, pe, don
 	   else if (state==READ_SRC1)
           count<=times;
 	   else if (state==CALC)
-          count<=count-1;
+          count<=count-6'd1;
 	
 	always @ (posedge clk)
 	   if (reset) done<=0;

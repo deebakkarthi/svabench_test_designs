@@ -106,27 +106,27 @@ integer k;
 reg in_range;
 //////////////////////////  assigns /////////////////////////////////
 assign RE = RE_0 ;
-assign WE =(WE_0  &&   ( Address < 188)  && in_range) ? 1:0;
+assign WE =(WE_0  &&   ( Address < 188)  && in_range) ? 1'b1:1'b0;
 
 
 
 //// to handle mutipilcation / division output (address to decimal memory)
 assign add_dec1  =(IS_255_1_delayed)?  8'h00 :
 				 (&add_1[7:0] && !add_1[8])?     8'h01 : 
-				 (div1)? add_1[7:0] - (add_1[8]) +1 : 
-				 add_1[7:0] +add_1[8] +1 ;
+				 (div1)? add_1[7:0] - (add_1[8]) +8'd1 : 
+				 add_1[7:0] +add_1[8] +8'd1 ;
 				 
 assign add_dec2  =(IS_255_2_delayed)?  8'h00 :
 				  (&add_2[7:0] )?      8'h01 : 
-				  add_2[7:0] +add_2[8] +1 ;
+				  add_2[7:0] +add_2[8] +8'd1 ;
 
 assign add_dec3  =(IS_255_3_delayed)?  8'h00 :
 		          (&add_3[7:0] )?      8'h01 : 
-				  add_3[7:0] +add_3[8] +1 ;
+				  add_3[7:0] +add_3[8] +8'd1 ;
 				  
 assign add_dec4  =(IS_255_4_delayed)?  8'h00 :
 			      (&add_4[7:0] )?      8'h01 : 
-				  add_4[7:0] +add_4[8] +1 ;
+				  add_4[7:0] +add_4[8] +8'd1 ;
 
 always@(posedge clk or posedge reset)
 begin
@@ -229,7 +229,7 @@ begin
 					state<=state3;
 				end
 			else
-				cnt<=cnt+1;
+				cnt<=cnt+4'd1;
 			/////////////////////////////////////////////////////	
 			case(cnt)
 			
@@ -272,9 +272,9 @@ begin
 					op_cnt <=0;
 				end
 			else
-				cnt<=cnt+1;
+				cnt<=cnt+4'd1;
 			///////////////////////////////////////
-					eL[cnt]<=(rp[cnt]==0)?0:255-rp[cnt];
+					eL[cnt]<=(rp[cnt]==0)?8'd0:8'd255-rp[cnt];
 					// 0 is a special case
 					// error location = inverse power value of root
 					eV[cnt]<=rp[cnt];				
@@ -284,7 +284,7 @@ begin
 		state4:begin
 			if(cnt==0)
 				begin
-					op_cnt<=op_cnt+1;
+					op_cnt<=op_cnt+4'd1;
 					cnt<=1;
 					WE_0<=0;
 				end
@@ -310,7 +310,7 @@ begin
 					else
 						begin
 							state<=state5;
-							Address<=203-eL[op_cnt];
+							Address<=8'd203-eL[op_cnt];
 							RE_0<=1;
 							V<= eV[op_cnt];
 							Vx2<= eV[op_cnt]+eV[op_cnt];
@@ -332,7 +332,7 @@ begin
 					state<=state6;
 				end
 			else
-				cnt<=cnt+1;
+				cnt<=cnt+4'd1;
 			///////////////////////////////////////
 			RE_0<=0;
 			
@@ -359,10 +359,10 @@ begin
 				add3<= O[4]+Vx3;
 				add4<= O[5]+Vx3+V;
 				
-				IS_255_1<= (&O[2] || &V)? 1:0;
-				IS_255_2<= (&O[3] || &V)? 1:0;
-				IS_255_3<= (&O[4] || &V)? 1:0;
-				IS_255_4<= (&O[5] || &V)? 1:0;
+				IS_255_1<= (&O[2] || &V)? 1'b1:1'b0;
+				IS_255_2<= (&O[3] || &V)? 1'b1:1'b0;
+				IS_255_3<= (&O[4] || &V)? 1'b1:1'b0;
+				IS_255_4<= (&O[5] || &V)? 1'b1:1'b0;
 			end
 			
 			1:begin
@@ -371,10 +371,10 @@ begin
 				add3<= O[8]+Vx6+V;
 				add4<= O[9]+Vx6+Vx2;
 				
-				IS_255_1<= (&O[6] || &V)? 1:0;
-				IS_255_2<= (&O[7] || &V)? 1:0;
-				IS_255_3<= (&O[8] || &V)? 1:0;
-				IS_255_4<= (&O[9] || &V)? 1:0;
+				IS_255_1<= (&O[6] || &V)? 1'b1:1'b0;
+				IS_255_2<= (&O[7] || &V)? 1'b1:1'b0;
+				IS_255_3<= (&O[8] || &V)? 1'b1:1'b0;
+				IS_255_4<= (&O[9] || &V)? 1'b1:1'b0;
 			end
 			
 			2:begin
@@ -383,10 +383,10 @@ begin
 				add3<= O[12]+Vx9+Vx2;
 				add4<= O[13]+Vx9+Vx3;
 				
-				IS_255_1<= (&O[10] || &V)? 1:0;
-				IS_255_2<= (&O[11] || &V)? 1:0;
-				IS_255_3<= (&O[12] || &V)? 1:0;
-				IS_255_4<= (&O[13] || &V)? 1:0;
+				IS_255_1<= (&O[10] || &V)? 1'b1:1'b0;
+				IS_255_2<= (&O[11] || &V)? 1'b1:1'b0;
+				IS_255_3<= (&O[12] || &V)? 1'b1:1'b0;
+				IS_255_4<= (&O[13] || &V)? 1'b1:1'b0;
 			end
 			
 			3:begin
@@ -395,9 +395,9 @@ begin
 				add3<= O[16]+Vx6+Vx9;
 				add4<= 0;
 				
-				IS_255_1<= (&O[14] || &V)? 1:0;
-				IS_255_2<= (&O[15] || &V)? 1:0;
-				IS_255_3<= (&O[16] || &V)? 1:0;
+				IS_255_1<= (&O[14] || &V)? 1'b1:1'b0;
+				IS_255_2<= (&O[15] || &V)? 1'b1:1'b0;
+				IS_255_3<= (&O[16] || &V)? 1'b1:1'b0;
 				IS_255_4<=  1;
 			end
 			
@@ -407,9 +407,9 @@ begin
 				add3<= P[4]+Vx6;
 				add4<= 0;
 			
-				IS_255_1<= (&P[2] || &V)? 1:0;
-				IS_255_2<= (&P[3] || &V)? 1:0;
-				IS_255_3<= (&P[4] || &V)? 1:0;
+				IS_255_1<= (&P[2] || &V)? 1'b1:1'b0;
+				IS_255_2<= (&P[3] || &V)? 1'b1:1'b0;
+				IS_255_3<= (&P[4] || &V)? 1'b1:1'b0;
 				IS_255_4<= 1;
 			end
 			
@@ -432,13 +432,13 @@ begin
 					state<=state4;
 				end	
 			else
-				cnt<=cnt+1;
+				cnt<=cnt+4'd1;
 			///////////////////////////////////////
 			div1<=1;
 			add_pow1<=OV;
 			add_pow2<=PV;
 			add_1 <= pow1-pow2;
-			IS_255_1_delayed<= (&pow1 || &pow2)? 1:0;
+			IS_255_1_delayed<= (&pow1 || &pow2)? 1'b1:1'b0;
 			correction_value<= initial_value ^ dec1;
 		end
 		///////////////////////////////////////////////////////

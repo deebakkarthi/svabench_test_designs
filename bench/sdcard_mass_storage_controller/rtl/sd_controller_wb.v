@@ -182,18 +182,18 @@ always @(posedge wb_clk_i or posedge wb_rst_i)
 	            new_cmd <=  1'b1 ;	            
 	         end
 	        `command : begin 
-	            cmd_setting_reg  <=  wb_dat_i;
+	            cmd_setting_reg  <=  wb_dat_i[15:0];
 	            int_busy <= 1;
 	        end
-          `software : software_reset_reg <=  wb_dat_i;
-          `timeout : time_out_reg  <=  wb_dat_i;
-          `normal_iser : normal_int_signal_enable_reg <=  wb_dat_i;
-          `error_iser : error_int_signal_enable_reg  <=  wb_dat_i;
+          `software : software_reset_reg <=  wb_dat_i[7:0];
+          `timeout : time_out_reg  <=  wb_dat_i[15:0];
+          `normal_iser : normal_int_signal_enable_reg <=  wb_dat_i[15:0];
+          `error_iser : error_int_signal_enable_reg  <=  wb_dat_i[15:0];
           `normal_isr : normal_isr_reset<=  1;
           `error_isr:  error_isr_reset<=  1;
-	        `clock_d: clock_divider  <=  wb_dat_i;
+	        `clock_d: clock_divider  <=  wb_dat_i[7:0];
 	        `bd_isr: Bd_isr_reset<=  1;	    
-	        `bd_iser : Bd_isr_enable_reg <= wb_dat_i ;     
+	        `bd_iser : Bd_isr_enable_reg <= wb_dat_i[7:0] ;     
 	        `ifdef RAM_MEM_WIDTH_32
 	          `bd_rx: begin
 	             we <= we+1;	           
@@ -228,7 +228,7 @@ always @(posedge wb_clk_i or posedge wb_rst_i)
 	        `endif
 	        `ifdef RAM_MEM_WIDTH_16
 	        `bd_rx: begin
-	             we <= we+1;	           
+	             we <= we+2'd1;	           
 	             we_m_rx_bd <= 1;
 	             int_ack =  0;	
 	           if  (we[1:0]==2'b00)
@@ -245,7 +245,7 @@ always @(posedge wb_clk_i or posedge wb_rst_i)
 	           
 	        end
 	        `bd_tx: begin
-	           we <= we+1;	           
+	           we <= we+2'd1;	           
 	           we_m_tx_bd <= 1;
 	           int_ack =  0;	
 	           if  (we[1:0]==2'b00)

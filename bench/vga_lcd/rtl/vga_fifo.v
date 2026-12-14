@@ -231,9 +231,9 @@ module vga_fifo (
 	  else
 	    begin
 	        if (wreq & !rreq)
-	          nword <= #1 nword +1;
+	          nword <= #1 nword +1'b1;
 	        else if (rreq & !wreq)
-	          nword <= #1 nword -1;
+	          nword <= #1 nword -1'b1;
 	    end
 
 	//

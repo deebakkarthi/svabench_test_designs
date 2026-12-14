@@ -13,7 +13,7 @@ module sd_rx_fifo
    input rclk,
    input rst
    );
-   reg [32-1:0] ram [0:`FIFO_RX_MEM_DEPTH-1]; //synthesis syn_ramstyle = "no_rw_check
+   reg [32-1:0] ram [0:`FIFO_RX_MEM_DEPTH-1]; //synthesis syn_ramstyle = "no_rw_check"
    reg [`FIFO_RX_MEM_ADR_SIZE-1:0] adr_i, adr_o;
    wire ram_we;
    wire [32-1:0] ram_din;
@@ -116,6 +116,7 @@ module sd_rx_fifo
    assign full =  (adr_i[`FIFO_RX_MEM_ADR_SIZE-2:0] == adr_o[`FIFO_RX_MEM_ADR_SIZE-2:0] ) & (adr_i[`FIFO_RX_MEM_ADR_SIZE-1] ^ adr_o[`FIFO_RX_MEM_ADR_SIZE-1]) ;
    assign empty = (adr_i == adr_o) ;
    
-   assign mem_empt = ( adr_i-adr_o);
+   wire [`FIFO_RX_MEM_ADR_SIZE-1:0] adr_diff = ( adr_i-adr_o);
+   assign mem_empt = adr_diff[1:0];
    assign q = ram[adr_o[`FIFO_RX_MEM_ADR_SIZE-2:0]];
 endmodule

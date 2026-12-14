@@ -58,7 +58,7 @@ module hpdmc_mgmt #(
  * (depth for 32-bit words, which is sdram_depth-2)
  */
 
-parameter rowdepth = sdram_depth-2-1-(sdram_columndepth+2)+1;
+localparam rowdepth = sdram_depth-2-1-(sdram_columndepth+2)+1;
 
 wire [sdram_depth-2-1:0] address32 = {address, 1'b0};
 
@@ -113,7 +113,7 @@ reg sdram_adr_loadrow;
 reg sdram_adr_loadcol;
 reg sdram_adr_loadA10;
 assign sdram_adr =
-	 ({13{sdram_adr_loadrow}}	& row_address)
+	 ({13{sdram_adr_loadrow}}	& row_address[12:0])
 	|({13{sdram_adr_loadcol}}	& col_address)
 	|({13{sdram_adr_loadA10}}	& 13'd1024);
 
@@ -184,13 +184,13 @@ end
 reg [3:0] state;
 reg [3:0] next_state;
 
-parameter IDLE			= 4'd0;
-parameter ACTIVATE		= 4'd1;
-parameter READ			= 4'd2;
-parameter WRITE			= 4'd3;
-parameter PRECHARGEALL		= 4'd4;
-parameter AUTOREFRESH		= 4'd5;
-parameter AUTOREFRESH_WAIT	= 4'd6;
+localparam IDLE			= 4'd0;
+localparam ACTIVATE		= 4'd1;
+localparam READ			= 4'd2;
+localparam WRITE			= 4'd3;
+localparam PRECHARGEALL		= 4'd4;
+localparam AUTOREFRESH		= 4'd5;
+localparam AUTOREFRESH_WAIT	= 4'd6;
 
 always @(posedge sys_clk) begin
 	if(sdram_rst)

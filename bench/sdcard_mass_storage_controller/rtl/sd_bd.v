@@ -131,8 +131,8 @@ begin
   end
   else if (we_m) begin    
     if (free_bd >0) begin
-      write_cnt <=write_cnt+1;
-      m_wr_pnt<=m_wr_pnt+1;
+      write_cnt <=write_cnt+1'b1;
+      m_wr_pnt<=m_wr_pnt+1'b1;
       if (!write_cnt[1]) begin      //First write indicate source buffer addr (2x16)
         bd_mem[m_wr_pnt]<=dat_in_m;             
       end
@@ -154,12 +154,12 @@ begin
     last_a_cmp<=0;
   end
   else if (new_bw ) begin
-    free_bd <= free_bd-1;
+    free_bd <= free_bd-1'b1;
   end  
   else if  (a_cmp) begin
     last_a_cmp <=a_cmp;
     if (!last_a_cmp)
-     free_bd <= free_bd+1;
+     free_bd <= free_bd+1'b1;
      
   end
  else
@@ -177,8 +177,8 @@ begin
 	  ack_o_s<=0;
   end
   else if (re_s) begin
-    read_s_cnt <=read_s_cnt+1;
-    s_rd_pnt<=s_rd_pnt+1;
+    read_s_cnt <=read_s_cnt+1'b1;
+    s_rd_pnt<=s_rd_pnt+1'b1;
     ack_o_s<=1;
      if (!read_s_cnt[1])       //First read indicate source buffer addr (2x16)
         dat_out_s<= bd_mem[s_rd_pnt];           

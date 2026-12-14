@@ -82,7 +82,7 @@ always @(posedge clk or posedge rst )begin
     m_wb_we_o <=0;
 		m_wb_cyc_o <= 0;
 		m_wb_stb_o <= 0;
-		offset<=offset+`MEM_OFFSET;
+		offset<=offset+9'd`MEM_OFFSET;
 		wb_free<=1;
 	end	 
 end

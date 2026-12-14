@@ -112,7 +112,7 @@ localparam PDW = (BDW==32) ? 24 : 8;
 localparam CDW = CDR_E ? ((BDW==32) ? 16 : 8) : $clog2(CDR_N);
 
 // size of port select signal
-localparam SDW = $clog2(OWN);
+localparam SDW = (OWN>1) ? $clog2(OWN) : 1;
 
 // size of cycle timing counter
 localparam TDW =       (T_RSTH_O+T_RSTL_O) >       (T_RSTH_N+T_RSTL_N)
@@ -181,23 +181,23 @@ wire [TDW-1:0] t_zero;   // end of               cycle    time
 //////////////////////////////////////////////////////////////////////////////
 
 // idle time
-assign t_idl  = req_ovd ? T_IDLE_O                       : T_IDLE_N                      ;
+assign t_idl  = TDW'(req_ovd ? T_IDLE_O                       : T_IDLE_N                      );
 // reset cycle time (reset low + reset hight)
-assign t_rst  = req_ovd ? T_RSTL_O + T_RSTH_O            : T_RSTL_N + T_RSTH_N           ;
+assign t_rst  = TDW'(req_ovd ? T_RSTL_O + T_RSTH_O            : T_RSTL_N + T_RSTH_N           );
 // data bit cycle time (write 0 + recovery)
-assign t_bit  = req_ovd ? T_DAT0_O +          + T_RCVR_O : T_DAT0_N +            T_RCVR_N;
+assign t_bit  = TDW'(req_ovd ? T_DAT0_O +          + T_RCVR_O : T_DAT0_N +            T_RCVR_N);
 
 // reset presence pulse sampling time (reset high - reset presence)
-assign t_rstp = owr_ovd ? T_RSTH_O - T_RSTP_O            : T_RSTH_N - T_RSTP_N           ;
+assign t_rstp = TDW'(owr_ovd ? T_RSTH_O - T_RSTP_O            : T_RSTH_N - T_RSTP_N           );
 // reset      release time (reset high)
-assign t_rsth = owr_ovd ? T_RSTH_O                       : T_RSTH_N                      ;
+assign t_rsth = TDW'(owr_ovd ? T_RSTH_O                       : T_RSTH_N                      );
 
 // data bit 0 release time (write bit 0 - write bit 0 + recovery)
-assign t_dat0 = owr_ovd ? T_DAT0_O - T_DAT0_O + T_RCVR_O : T_DAT0_N - T_DAT0_N + T_RCVR_N;
+assign t_dat0 = TDW'(owr_ovd ? T_DAT0_O - T_DAT0_O + T_RCVR_O : T_DAT0_N - T_DAT0_N + T_RCVR_N);
 // data bit 1 release time (write bit 0 - write bit 1 + recovery)
-assign t_dat1 = owr_ovd ? T_DAT0_O - T_DAT1_O + T_RCVR_O : T_DAT0_N - T_DAT1_N + T_RCVR_N;
+assign t_dat1 = TDW'(owr_ovd ? T_DAT0_O - T_DAT1_O + T_RCVR_O : T_DAT0_N - T_DAT1_N + T_RCVR_N);
 // data bit sampling time (write bit 0 - write bit 1 + recovery)
-assign t_bits = owr_ovd ? T_DAT0_O - T_BITS_O + T_RCVR_O : T_DAT0_N - T_BITS_N + T_RCVR_N;
+assign t_bits = TDW'(owr_ovd ? T_DAT0_O - T_BITS_O + T_RCVR_O : T_DAT0_N - T_BITS_N + T_RCVR_N);
 
 // end of cycle time
 assign t_zero = 'd0;
@@ -294,7 +294,7 @@ always @ (posedge clk, posedge rst)
 if (rst)        div <= 'd0;
 else begin
   if (bus_wen)  div <= 'd0;
-  else          div <= pls ? 'd0 : div + owr_cyc;
+  else          div <= pls ? {CDW{1'b0}} : div + owr_cyc;
 end
 
 // divided clock pulse
@@ -381,8 +381,8 @@ end
 always @ (posedge clk, posedge rst)
 if (rst)                 cnt <= 'd0;
 else begin
-  if (bus_wen_ctl_sts)   cnt <= (&bus_wdt[1:0] ? t_idl : bus_wdt[1] ? t_rst : t_bit) - 'd1;
-  else if (pls)          cnt <= cnt - 'd1;
+  if (bus_wen_ctl_sts)   cnt <= (&bus_wdt[1:0] ? t_idl : bus_wdt[1] ? t_rst : t_bit) - 1'b1;
+  else if (pls)          cnt <= cnt - 1'b1;
 end
 
 // receive data (sampling point depends whether the cycle is reset or data)
