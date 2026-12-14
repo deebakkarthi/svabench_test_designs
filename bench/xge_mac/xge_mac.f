@@ -1,0 +1,22 @@
+# vim: set syntax=verilog:
++incdir+./rtl
+./rtl/fault_sm.v
+./rtl/generic_mem_small.v
+./rtl/generic_mem_medium.v
+./rtl/generic_fifo_ctrl.v
+./rtl/generic_fifo.v
+./rtl/meta_sync.v
+./rtl/meta_sync_single.v
+./rtl/rx_hold_fifo.v
+./rtl/rx_data_fifo.v
+./rtl/rx_dequeue.v
+./rtl/rx_enqueue.v
+./rtl/sync_clk_core.v
+./rtl/sync_clk_wb.v
+./rtl/sync_clk_xgmii_tx.v
+./rtl/tx_hold_fifo.v
+./rtl/tx_data_fifo.v
+./rtl/tx_dequeue.v
+./rtl/tx_enqueue.v
+./rtl/wishbone_if.v
+./rtl/xge_mac.v
