@@ -5,22 +5,23 @@
 PROGNAME="${0##*/}"
 
 errecho() {
-    1>&2 echo $@
+	1>&2 echo $@
 }
 
 tmpdir=$(mktemp -d)
 
+ret=0
 if [[ -f './syntax_check.tcl' ]]; then
-    if jg -no_gui -tcl 'syntax_check.tcl' -proj $tmpdir ;then
-        echo "SYNTAX OK"
-        exit 0
-    else
-        echo "SYNTAX FAIL"
-        exit 1
-    fi
+	if jg -no_gui -tcl 'syntax_check.tcl' -proj $tmpdir ;then
+		echo "SYNTAX OK"
+	else
+		echo "SYNTAX FAIL"
+		ret=1
+	fi
 else
-    errecho "$PROGNAME: syntax_check.tcl file doesn't exist"
-    exit 1
+	errecho "$PROGNAME: syntax_check.tcl file doesn't exist"
+	ret=1
 fi
 
 rm -rf "$tmpdir"
+exit ret
