@@ -10,7 +10,7 @@ ret=0
 
 for bench in ${benchmarks[@]}; do
 	pushd "$bench" > /dev/null
-	if ./check_syntax.sh > /dev/null 2>&1 ; then
+	if ./syntax_check.sh > /dev/null 2>&1 ; then
 		passed+=1
 	else
 		echo "$bench failed" 

@@ -8,14 +8,10 @@ errecho() {
     1>&2 echo $@
 }
 
-# The syntax checker file is <basename>_compile.tcl
-syntax_checker="${PWD##*/}_compile.tcl"
-
-
 tmpdir=$(mktemp -d)
 
-if [[ -f "$syntax_checker" ]]; then
-    if jg -no_gui -tcl "$syntax_checker" -proj $tmpdir ;then
+if [[ -f './syntax_check.tcl' ]]; then
+    if jg -no_gui -tcl 'syntax_check.tcl' -proj $tmpdir ;then
         echo "SYNTAX OK"
         exit 0
     else
@@ -23,7 +19,7 @@ if [[ -f "$syntax_checker" ]]; then
         exit 1
     fi
 else
-    errecho "$PROGNAME: Syntax checking .tcl file doesn't exist"
+    errecho "$PROGNAME: syntax_check.tcl file doesn't exist"
     exit 1
 fi
 
