@@ -56,6 +56,13 @@ try {analyze -sv -f \${DESIGN_NAME}.f} on error {msg} {
 	exit 1
 }
 
+if { [ file exists \${DESIGN_NAME}_sva.f ] == 1 } {
+	try {analyze -sv -f \${DESIGN_NAME}_sva.f} on error {msg} {
+		puts \$msg
+		exit 1
+	}
+}
+
 try {elaborate -bbox 1} on error {msg} {
 	puts \$msg
 	exit 1
