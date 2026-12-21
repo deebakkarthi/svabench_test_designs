@@ -24,4 +24,4 @@ else
 fi
 
 rm -rf "$tmpdir"
-exit ret
+exit $ret
