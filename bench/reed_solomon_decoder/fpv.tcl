@@ -49,7 +49,12 @@ set DESIGN_FLISTS    [list ${DESIGN_NAME}.f]
 set CLOCKS           {clk}
 # Asserted state of every reset, e.g. {rst ~rst_n}; empty means "reset -none"
 set RESETS           {reset}
-set PROVE_TIME_LIMIT 5m
+# Hard wall clock cap for the whole prove, shared by all assertions and covers.
+# Properties not solved (or not even tried) by then are left unsolved.
+set PROVE_TIME_LIMIT 10m
+# Time an engine spends on one property in the first scan. It grows 10x per scan
+# (Jasper's default factor) until PROVE_TIME_LIMIT stops the run.
+set PROP_TIME_LIMIT  1s
 set EXPECTED_BBOX    {}  ;# modules that may lack source; any other one is an error
 # 1 adds :witness1 covers, a reachability check for assertions without
 # a precondition too
@@ -188,8 +193,13 @@ if {$MODEL_ROMS} {
 
 # ---- prove: assertions and their precondition covers
 set fpv_notes {}
-if {[catch {set_prove_time_limit $PROVE_TIME_LIMIT} msg]} {
-    fpv_fail set_prove_time_limit $msg
+if {[catch {
+    # No set_prove_per_property_max_time_limit: the per-property limit may grow,
+    # the overall limit ends the run.
+    set_prove_time_limit $PROVE_TIME_LIMIT
+    set_prove_per_property_time_limit $PROP_TIME_LIMIT
+} msg]} {
+    fpv_fail "set prove time limits" $msg
 }
 set num_props [llength [get_property_list -include {type {assert cover}}]]
 if {[catch {prove -all} prove_result]} {

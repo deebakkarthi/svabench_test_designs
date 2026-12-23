@@ -65,7 +65,12 @@ set SVA_FLIST         ${DESIGN_NAME}_sva.f
 set CLOCKS            {{wb_clk_i} {sdram_clk}}
 # Expressions for the ASSERTED state of each reset; {} means "reset -none".
 set RESETS            {{wb_rst_i} {~sdram_resetn}}
-set PROVE_TIME_LIMIT  5m
+# Hard wall clock cap for the whole prove, shared by all assertions and covers.
+# Properties not solved (or not even tried) by then are left unsolved.
+set PROVE_TIME_LIMIT 10m
+# Time an engine spends on one property in the first scan. It grows 10x per scan
+# (Jasper's default factor) until PROVE_TIME_LIMIT stops the run.
+set PROP_TIME_LIMIT   1s
 set EXPECTED_BBOX    {}  ;# modules that may lack source; any other one is an error
 # 1: also create witness covers, which give assertions without a precondition
 #    a reachability check too (more proof effort). A failing assertion whose
@@ -167,8 +172,13 @@ if {[llength $RESETS] == 0} {
 }
 if {[catch {eval $reset_cmd} msg]} { fpv_fail "reset" $msg }
 
-if {[catch {set_prove_time_limit $PROVE_TIME_LIMIT} msg]} {
-    fpv_fail "set_prove_time_limit" $msg
+if {[catch {
+    # No set_prove_per_property_max_time_limit: the per-property limit may grow,
+    # the overall limit ends the run.
+    set_prove_time_limit $PROVE_TIME_LIMIT
+    set_prove_per_property_time_limit $PROP_TIME_LIMIT
+} msg]} {
+    fpv_fail "set prove time limits" $msg
 }
 
 # ------------------------------------------------------------------- prove ---

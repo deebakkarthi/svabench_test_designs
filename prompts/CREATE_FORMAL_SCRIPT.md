@@ -40,6 +40,7 @@ The most useful pages:
 
 - `jasper_command_reference/`: `analyze`, `elaborate`, `clock`, `reset`,
   `prove`, `get_property_list`, `get_property_info`, `set_prove_time_limit`,
+  `set_prove_per_property_time_limit`, `set_prove_per_property_max_time_limit`,
   `exit`, `Command-Line_Options`,
   `Appendix_I__Vacuity_Checking_with_Automatically_Extracted_Covers` and its
   subpages (`Precondition_Reachability_Checking`,
@@ -213,16 +214,37 @@ This is the core of the task. Check the details in Appendix I.
 ## Script structure
 
 - Parameters at the top: design name, top, file lists, clock list, reset
-  expression (empty means `reset -none`), prove time limit, the witness
+  expression (empty means `reset -none`), per-property time limit, the witness
   switch. A reader should be able to retarget the script by editing only
   this block.
 - `jg -batch` **stops the script at the first Tcl error**, so a failure in
   `analyze`, `elaborate` or `prove` would end the run without a summary.
   Wrap each of those commands in `catch`. On failure, print
   `FPV_ERROR: <step>: <message>` and `exit -force 1`.
-- Set a prove time limit with `set_prove_time_limit` (for example `5m`) so
-  the run finishes. It bounds `prove` only; parsing, elaboration and reset
-  analysis come on top. Large designs can need several GB of memory.
+- Give each property 10 minutes, and set no overall limit on the proof:
+
+  ```tcl
+  set PROP_TIME_LIMIT 10m    ;# in the parameter block
+
+  set_prove_time_limit 0s    ;# 0s = no overall limit (the default is 24h)
+  set_prove_per_property_time_limit     $PROP_TIME_LIMIT
+  set_prove_per_property_max_time_limit $PROP_TIME_LIMIT
+  ```
+
+  - `set_prove_time_limit` caps the whole `prove -all`, shared by all
+    properties, so don't use it to limit a single hard property.
+  - Both per-property commands are needed. With only the first, Jasper retries
+    unsolved properties with a 10x longer limit each round
+    (`set_prove_per_property_time_limit_factor`), and the run may not end.
+  - Leave proof orchestration on (the default) and the factor unchanged:
+    orchestration gives an error with a factor of 0 or 1.
+  - Related covers are properties too and get the same limit. The worst-case
+    run time is about 10 minutes times the number of hard properties.
+  - Engines that work on all properties in parallel (such as `Ht`) aren't
+    capped per property, so `time_s` can exceed 600.
+  - To test the script quickly, lower `PROP_TIME_LIMIT` temporarily (for
+    example `10s`) and restore it afterwards.
+- Large designs can need several GB of memory.
 - The script must end with `exit -force` (status 0 on success).
 - Batch mode echoes every command it runs (`[<embedded>] % ...`), so give
   every line the script prints to stdout a unique prefix that can be grepped
@@ -308,7 +330,7 @@ are listed by name because they are the one result that looks like success
 but isn't; all other per-assertion detail lives in the TSV.
 
 Add an `FPV_NOTE` line when there are undetermined assertions or `yellow`
-reachability ("prove time limit reached, results are partial"), and when no
+reachability ("per-property time limit reached, results are partial"), and when no
 assertions were found (for example, the assertion file list is missing).
 
 #### 3. `./<design>.fpv.rpt`: Jasper's own report

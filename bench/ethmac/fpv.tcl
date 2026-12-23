@@ -54,7 +54,12 @@ set SVA_F            ${DESIGN_NAME}_sva.f
 set CLOCKS           {{wb_clk_i} {mtx_clk_pad_i} {mrx_clk_pad_i}}
 # Asserted state of each reset; {} means "reset -none".
 set RESET_EXPR       {wb_rst_i}
-set PROVE_TIME_LIMIT 5m
+# Hard wall clock cap for the whole prove, shared by all assertions and covers.
+# Properties not solved (or not even tried) by then are left unsolved.
+set PROVE_TIME_LIMIT 10m
+# Time an engine spends on one property in the first scan. It grows 10x per scan
+# (Jasper's default factor) until PROVE_TIME_LIMIT stops the run.
+set PROP_TIME_LIMIT  1s
 set EXPECTED_BBOX    {}  ;# modules that may lack source; any other one is an error
 # 1: also create :witness1 covers, so that assertions without a precondition
 # get a reachability check too (extra proof cost).
@@ -146,8 +151,13 @@ if {[catch {get_reset_info -x_value -silent} msg]} { fpv_fail "reset analysis" $
 puts "FPV_INFO: registers without a reset value: [llength $msg]"
 
 # ---------------------------------------------------------------- prove
-if {[catch {set_prove_time_limit $PROVE_TIME_LIMIT} msg]} {
-    fpv_fail "set_prove_time_limit" $msg
+if {[catch {
+    # No set_prove_per_property_max_time_limit: the per-property limit may grow,
+    # the overall limit ends the run.
+    set_prove_time_limit $PROVE_TIME_LIMIT
+    set_prove_per_property_time_limit $PROP_TIME_LIMIT
+} msg]} {
+    fpv_fail "set prove time limits" $msg
 }
 
 # "prove -all" is skipped only when there is nothing to prove, so any error it

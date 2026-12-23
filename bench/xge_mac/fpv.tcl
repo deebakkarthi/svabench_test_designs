@@ -62,7 +62,12 @@ set CLOCKS           {clk_156m25 clk_xgmii_rx clk_xgmii_tx wb_clk_i}
 set RESETS           {~reset_156m25_n ~reset_xgmii_rx_n ~reset_xgmii_tx_n wb_rst_i}
 # Largest array, in bits, that is kept as real storage (elaborate -bbox_a)
 set MAX_ARRAY_BITS   9216
-set PROVE_TIME_LIMIT 5m
+# Hard wall clock cap for the whole prove, shared by all assertions and covers.
+# Properties not solved (or not even tried) by then are left unsolved.
+set PROVE_TIME_LIMIT 10m
+# Time an engine spends on one property in the first scan. It grows 10x per scan
+# (Jasper's default factor) until PROVE_TIME_LIMIT stops the run.
+set PROP_TIME_LIMIT  1s
 set EXPECTED_BBOX    {}  ;# modules that may lack source; any other one is an error
 # 1: also create :witness1 covers, which give assertions without a triggering
 # condition a reachability check, at extra proof cost
@@ -157,8 +162,13 @@ if {[llength $RESETS] == 0} {
 }
 
 # ------------------------------------------------------------------- prove --
-if {[catch {set_prove_time_limit $PROVE_TIME_LIMIT} msg]} {
-    fpv_fail "set_prove_time_limit" $msg
+if {[catch {
+    # No set_prove_per_property_max_time_limit: the per-property limit may grow,
+    # the overall limit ends the run.
+    set_prove_time_limit $PROVE_TIME_LIMIT
+    set_prove_per_property_time_limit $PROP_TIME_LIMIT
+} msg]} {
+    fpv_fail "set prove time limits" $msg
 }
 
 set asserts [get_property_list -include {type assert disabled 0}]

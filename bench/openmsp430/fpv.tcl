@@ -55,7 +55,12 @@ set DESIGN_FLIST      ${DESIGN_NAME}.f
 set SVA_FLIST         ${DESIGN_NAME}_sva.f     ;# optional, may not exist
 set CLOCKS            {dco_clk}
 set RESET_EXPR        {~reset_n}               ;# asserted state; {} = reset -none
-set PROVE_TIME_LIMIT  5m
+# Hard wall clock cap for the whole prove, shared by all assertions and covers.
+# Properties not solved (or not even tried) by then are left unsolved.
+set PROVE_TIME_LIMIT 10m
+# Time an engine spends on one property in the first scan. It grows 10x per scan
+# (Jasper's default factor) until PROVE_TIME_LIMIT stops the run.
+set PROP_TIME_LIMIT   1s
 set EXPECTED_BBOX    {}  ;# modules that may lack source; any other one is an error
 set BBOX_MUL          64                       ;# keep multipliers up to this many input bits
 set WITNESS_COVERS    0                        ;# 1 = also create :witness covers
@@ -151,7 +156,12 @@ if {$RESET_EXPR eq ""} {
 # ---------------------------------------------------------------------------
 # Prove (assertions and their related covers)
 # ---------------------------------------------------------------------------
-if {[catch {set_prove_time_limit $PROVE_TIME_LIMIT} msg]} { fpv_fail "set_prove_time_limit" $msg }
+if {[catch {
+    # No set_prove_per_property_max_time_limit: the per-property limit may grow,
+    # the overall limit ends the run.
+    set_prove_time_limit $PROVE_TIME_LIMIT
+    set_prove_per_property_time_limit $PROP_TIME_LIMIT
+} msg]} { fpv_fail "set prove time limits" $msg }
 
 # With no properties at all, "prove -all" returns "no_properties" and is not a
 # Tcl error, so any error caught here is a real one. In that case it also skips
